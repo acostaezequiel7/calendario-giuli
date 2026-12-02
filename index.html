@@ -70,11 +70,11 @@ main{padding:0 12px 28px}
 
 
 /* puerta 16: brillo verde titilando */
-.reg.verde{z-index:2;animation:titila 1.4s ease-in-out infinite}
+.reg.verde{z-index:2;box-shadow:0 0 0 2px #39ff88,0 0 22px 8px rgba(57,255,136,.8);animation:titila 1.4s ease-in-out infinite}
 .reg.verde::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(70% 90% at 50% 50%,rgba(57,255,136,.55),rgba(57,255,136,.12) 60%,transparent 80%);animation:luzV 1.4s ease-in-out infinite}
 .reg.verde .lazo{color:#8dffb8;filter:drop-shadow(0 0 6px #39ff88)}
 .reg.verde .cv,.reg.verde .ch{--cinta:#7dffae;box-shadow:0 0 10px #39ff88}
-@keyframes titila{0%,100%{box-shadow:0 0 0 2px #39ff88,0 0 22px 8px rgba(57,255,136,.8)}45%{box-shadow:0 0 0 1px rgba(57,255,136,.3),0 0 4px 1px rgba(57,255,136,.2)}55%{box-shadow:0 0 0 1px rgba(57,255,136,.3),0 0 4px 1px rgba(57,255,136,.2)}}
+@keyframes titila{0%,100%{box-shadow:0 0 0 3px #39ff88,0 0 30px 12px rgba(57,255,136,.9)}45%{box-shadow:0 0 0 1px rgba(57,255,136,.3),0 0 4px 1px rgba(57,255,136,.2)}55%{box-shadow:0 0 0 1px rgba(57,255,136,.3),0 0 4px 1px rgba(57,255,136,.2)}}
 @keyframes luzV{0%,100%{opacity:1}50%{opacity:.15}}
 
 /* hoja (puerta abierta) */
@@ -196,7 +196,7 @@ footer{text-align:center;padding:4px 16px 40px;font:italic 500 15px Fraunces,Geo
 .previa select,.previa button,.clave input,.clave button{min-height:40px;border-radius:10px;border:1.5px solid #d6a849;background:#fff;color:#4a0a17;padding:0 10px;font-size:16px}
 .clave{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .clave[hidden],.previa[hidden]{display:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reg.verde{animation:titila 1.4s ease-in-out infinite!important}.reg.verde::after{animation:luzV 1.4s ease-in-out infinite!important}}
 </style>
 </head>
 <body>
