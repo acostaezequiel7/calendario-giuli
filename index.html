@@ -68,6 +68,15 @@ main{padding:0 12px 28px}
 .grande.abierta .cor{left:74%;width:16%;max-width:40px}
 .ancha .num{font-size:clamp(38px,11vw,54px)}
 
+
+/* puerta 16: brillo verde titilando */
+.reg.verde{z-index:2;animation:titila 1.4s ease-in-out infinite}
+.reg.verde::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(70% 90% at 50% 50%,rgba(57,255,136,.55),rgba(57,255,136,.12) 60%,transparent 80%);animation:luzV 1.4s ease-in-out infinite}
+.reg.verde .lazo{color:#8dffb8;filter:drop-shadow(0 0 6px #39ff88)}
+.reg.verde .cv,.reg.verde .ch{--cinta:#7dffae;box-shadow:0 0 10px #39ff88}
+@keyframes titila{0%,100%{box-shadow:0 0 0 2px #39ff88,0 0 22px 8px rgba(57,255,136,.8)}45%{box-shadow:0 0 0 1px rgba(57,255,136,.3),0 0 4px 1px rgba(57,255,136,.2)}55%{box-shadow:0 0 0 1px rgba(57,255,136,.3),0 0 4px 1px rgba(57,255,136,.2)}}
+@keyframes luzV{0%,100%{opacity:1}50%{opacity:.15}}
+
 /* hoja (puerta abierta) */
 .velo{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:14px;background:rgba(25,2,8,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
 .velo.on{opacity:1;pointer-events:auto}
@@ -276,7 +285,7 @@ function pintar(){
     const est=abierta?'abierta':'';
     const lab=`Puerta ${n}`+(abierta?', abierta':listo?', lista para abrir':`, se abre el ${n} de diciembre`);
     const etq=n===23?'Nos vemos':n===25?'Navidad':'';
-    return `<button class="reg ${col} ${grande?'grande':''} ${n===25?'ancha':''} ${est} ${abierta&&img?'foto':''} ${listo&&n===d?'hoy':''}" data-n="${n}" aria-label="${lab}"
+    return `<button class="reg ${col} ${grande?'grande':''} ${n===25?'ancha':''} ${est} ${abierta&&img?'foto':''} ${listo&&n===d?'hoy':''} ${p.efecto==='verde'?'verde':''}" data-n="${n}" aria-label="${lab}"
       style="grid-column:${c}/span ${w};grid-row:${r}/span ${h};--rx:${rx};--ry:${ry};${abierta&&img?`background-image:url(f/${img})`:''}">
       <span class="tapa"><span class="cv"></span><span class="ch"></span><svg class="lazo" viewBox="0 0 64 44"><use href="#lazo"/></svg></span>
       ${abierta?'<svg class="cor" viewBox="0 0 24 22"><use href="#cor"/></svg>':''}
